@@ -1,0 +1,10 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "pefile>=2024.8.26",
+    "pyyaml>=6.0.3",
+    "yara-python>=4.5.4",
+]
