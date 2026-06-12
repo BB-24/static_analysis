@@ -1,0 +1,33 @@
+# MARS Pipeline Orchestration Configuration
+global:
+  max_file_size_bytes: 5368709120  # 5 GB (FR-INT-01)
+  allowed_extensions:
+    - ".zip"
+    - ".exe"
+    - ".dll"
+    - ".msi"
+  counter_file: ".mars_counter"
+  output_dir: "reports"
+  scratch_dir: "scratch"
+
+modules:
+  intake:
+    enabled: true
+    hash_algorithms: ["md5", "sha1", "sha256", "sha512"]
+
+  package:
+    enabled: true
+    max_recursion_depth: 3        # (FR-PKG-01)
+    target_extensions: [".exe", ".dll", ".sys", ".bat", ".ps1", ".vbs"] # (FR-PKG-02)
+
+  static_analysis:
+    enabled: true
+    high_entropy_threshold: 7.0    # (FR-STA-04)
+    yara_rules_path: "rules/signatures.yar"
+    target_apis:                   # (FR-STA-05)
+      - "CreateRemoteThread"
+      - "VirtualAllocEx"
+      - "WriteProcessMemory"
+      - "ShellExecute"
+      - "WinExec"
+      - "InternetOpen"
